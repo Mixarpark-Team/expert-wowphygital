@@ -14,9 +14,16 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <style>
-    html, body { margin: 0; height: 100%; overflow: hidden; background: #fafafa; font-family: system-ui, sans-serif; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #fbfaf7; color: #1f2330; font: 16px/1.55 Manrope, system-ui, sans-serif; }
     #app { border: 0; width: 100%; height: 100%; display: block; }
-    #fallback { display: none; padding: 24px; max-width: 640px; }
+    /* Запасной блок и текст без JavaScript. Заливка кнопки лежит под линией (design/wowphygital, раздел 10) */
+    .note { box-sizing: border-box; max-width: 640px; margin: 24px auto; padding: 24px; background: #fff; border: 1px solid #e7e4de; border-radius: 18px; }
+    .note h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.3; }
+    .note p { margin: 0 0 16px; }
+    .note p:last-child { margin: 0; }
+    .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; color: #1f2330; font-weight: 600; text-decoration: none; background: linear-gradient(#cbd6ea, #cbd6ea) 3px 2px / 100% 100% no-repeat border-box #fff; box-shadow: inset 0 0 0 1.5px #1f2330, 3px 2px 0 0 #cbd6ea; }
+    .btn:focus-visible { outline: 3px solid #34508f; outline-offset: 2px; }
+    #fallback { display: none; }
   </style>
 </head>
 <body>
@@ -28,12 +35,12 @@
   <iframe id="app" title="WOWPHYGITAL | Кабинет Эксперта"
           allow="clipboard-read; clipboard-write; microphone; fullscreen; storage-access"
           allowfullscreen></iframe>
-  <div id="fallback">
+  <div id="fallback" class="note">
     <h2>WOWPHYGITAL | Кабинет Эксперта</h2>
     <p>Страница не загрузилась. Обновите её или откройте платформу напрямую по ссылке ниже.</p>
-    <p><a id="direct" href="#">Открыть платформу</a></p>
+    <p><a id="direct" class="btn" href="#">Открыть платформу</a></p>
   </div>
-  <noscript><p style="padding:24px">Для работы платформы включите JavaScript.</p></noscript>
+  <noscript><style>#app { display: none; }</style><div class="note"><p>Для работы платформы включите JavaScript.</p></div></noscript>
   <script>
   (function () {
     'use strict';
